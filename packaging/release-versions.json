@@ -1,0 +1,12 @@
+{
+  "standard": {
+    "version": "2.41.0",
+    "name": "s3Organizer",
+    "bundleId": "s3Organizer"
+  },
+  "power": {
+    "version": "1.33.0",
+    "name": "PowerS3Browser",
+    "bundleId": "PowerS3Browser"
+  }
+}

@@ -91,6 +91,7 @@ run_arch "$PYINSTALLER" \
   --clean \
   --windowed \
   --name "$APP_NAME" \
+  --osx-bundle-identifier "$APP_NAME" \
   --collect-submodules keyring.backends \
   --collect-data keyring \
   --collect-data certifi \
@@ -115,6 +116,8 @@ if [[ "$TARGET_ARCH" == "x86_64" ]]; then
     install_name_tool -change "$TK_BUILD_FRAMEWORK" "$TK_BUNDLED_FRAMEWORK" "$TKINTER_EXT" || true
   fi
 fi
+
+run_arch "$VENV_DIR/bin/python" packaging/release_metadata.py "$APP_NAME" macos "$APP_DIR"
 
 echo "Signing final app bundle..."
 codesign --force --deep --sign - "$APP_DIR"

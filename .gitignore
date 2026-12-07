@@ -11,3 +11,5 @@ __pycache__/
 *.spec
 build/
 dist/
+build-metadata/
+release-dist/

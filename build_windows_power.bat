@@ -28,11 +28,13 @@ if not exist "%ICON_PATH%" (
 
 set "ICON_ARGS="
 if exist "%ICON_PATH%" set "ICON_ARGS=--icon %ICON_PATH%"
+"%PYTHON_EXE%" packaging\release_metadata.py PowerS3Browser windows build-metadata\PowerS3Browser-version.txt || exit /b 1
 
 "%PYINSTALLER%" ^
   --noconfirm ^
   --windowed ^
   --name "PowerS3Browser" ^
+  --version-file build-metadata\PowerS3Browser-version.txt ^
   --collect-submodules keyring.backends ^
   --collect-data keyring ^
   --collect-data certifi ^
@@ -41,11 +43,21 @@ if exist "%ICON_PATH%" set "ICON_ARGS=--icon %ICON_PATH%"
   --hidden-import certifi ^
   --hidden-import openpyxl ^
   %ICON_ARGS% ^
-  power_s3_browser_launcher.py
+  power_s3_browser_launcher.py || exit /b 1
+
+"%PYTHON_EXE%" packaging\release_metadata.py PowerS3Browser portable dist\PowerS3Browser || exit /b 1
+set "S3_APP_VERIFY_IMPORTS=1"
+start /wait "" dist\PowerS3Browser\PowerS3Browser.exe || exit /b 1
+set "S3_APP_VERIFY_IMPORTS="
+set "S3_APP_VERIFY_TK_STARTUP=1"
+start /wait "" dist\PowerS3Browser\PowerS3Browser.exe || exit /b 1
+set "S3_APP_VERIFY_TK_STARTUP="
 
 if exist "%ROOT_DIR%dist\PowerS3Browser" (
   powershell -NoProfile -Command "Compress-Archive -Path '%ROOT_DIR%dist\PowerS3Browser\*' -DestinationPath '%ROOT_DIR%dist\PowerS3Browser-windows.zip' -Force" || exit /b 1
 )
+
+"%PYTHON_EXE%" packaging\verify_release.py verify PowerS3Browser windows x64 dist\PowerS3Browser-windows.zip || exit /b 1
 
 echo Build complete: %ROOT_DIR%dist\PowerS3Browser\PowerS3Browser.exe
 if exist "%ROOT_DIR%dist\PowerS3Browser-windows.zip" echo Packaged zip: %ROOT_DIR%dist\PowerS3Browser-windows.zip

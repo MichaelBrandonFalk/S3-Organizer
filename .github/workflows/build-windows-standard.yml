@@ -2,6 +2,11 @@ name: Build Windows Standard
 
 on:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish verified portable Windows packages
+        type: boolean
+        default: false
   push:
     branches:
       - main
@@ -14,6 +19,12 @@ on:
       - 's3_copy_desktop_app_launcher.py'
       - 'power_s3_browser_launcher.py'
       - 's3organizer_mango_1024.png'
+      - 'packaging/release-versions.json'
+      - 'packaging/release_metadata.py'
+      - 'packaging/verify_release.py'
+
+permissions:
+  contents: write
 
 jobs:
   build-windows:
@@ -63,3 +74,18 @@ jobs:
           name: PowerS3Browser-windows-zip
           path: dist/PowerS3Browser-windows.zip
           if-no-files-found: error
+
+      - name: Publish verified Windows releases
+        if: inputs.publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          foreach ($app in @('s3Organizer', 'PowerS3Browser')) {
+            $tagVersion = python packaging/release_metadata.py $app tag
+            $tag = "${app}_${tagVersion}-windows"
+            $archive = "dist/$tag.zip"
+            Copy-Item "dist/$app-windows.zip" $archive
+            gh release create $tag $archive --target $env:GITHUB_SHA --title "$app $tagVersion Windows" --latest=false --notes 'Portable Windows x64 build with real PE ProductVersion/FileVersion and app-version.json beside the executable. No installer or uninstall registry entries are created. Packaged dependencies, GUI startup, executable architecture and version resources verified on Windows. No credentials are bundled.'
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }

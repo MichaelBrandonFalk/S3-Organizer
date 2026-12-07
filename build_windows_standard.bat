@@ -28,11 +28,13 @@ if not exist "%ICON_PATH%" (
 
 set "ICON_ARGS="
 if exist "%ICON_PATH%" set "ICON_ARGS=--icon %ICON_PATH%"
+"%PYTHON_EXE%" packaging\release_metadata.py s3Organizer windows build-metadata\s3Organizer-version.txt || exit /b 1
 
 "%PYINSTALLER%" ^
   --noconfirm ^
   --windowed ^
   --name "s3Organizer" ^
+  --version-file build-metadata\s3Organizer-version.txt ^
   --collect-submodules keyring.backends ^
   --collect-data keyring ^
   --collect-data certifi ^
@@ -41,11 +43,21 @@ if exist "%ICON_PATH%" set "ICON_ARGS=--icon %ICON_PATH%"
   --hidden-import certifi ^
   --hidden-import openpyxl ^
   %ICON_ARGS% ^
-  s3_copy_desktop_app_launcher.py
+  s3_copy_desktop_app_launcher.py || exit /b 1
+
+"%PYTHON_EXE%" packaging\release_metadata.py s3Organizer portable dist\s3Organizer || exit /b 1
+set "S3_APP_VERIFY_IMPORTS=1"
+start /wait "" dist\s3Organizer\s3Organizer.exe || exit /b 1
+set "S3_APP_VERIFY_IMPORTS="
+set "S3_APP_VERIFY_TK_STARTUP=1"
+start /wait "" dist\s3Organizer\s3Organizer.exe || exit /b 1
+set "S3_APP_VERIFY_TK_STARTUP="
 
 if exist "%ROOT_DIR%dist\s3Organizer" (
   powershell -NoProfile -Command "Compress-Archive -Path '%ROOT_DIR%dist\s3Organizer\*' -DestinationPath '%ROOT_DIR%dist\s3Organizer-windows.zip' -Force" || exit /b 1
 )
+
+"%PYTHON_EXE%" packaging\verify_release.py verify s3Organizer windows x64 dist\s3Organizer-windows.zip || exit /b 1
 
 echo Build complete: %ROOT_DIR%dist\s3Organizer\s3Organizer.exe
 if exist "%ROOT_DIR%dist\s3Organizer-windows.zip" echo Packaged zip: %ROOT_DIR%dist\s3Organizer-windows.zip
