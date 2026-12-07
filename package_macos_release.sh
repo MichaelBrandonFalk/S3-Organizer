@@ -10,7 +10,7 @@ case "$APP_NAME" in
 esac
 bash build_macos_app.sh "$APP_NAME" "$LAUNCHER" "$ARCH"
 TAG="$(python3 packaging/release_metadata.py "$APP_NAME" tag)"
-if [[ "$ARCH" == native ]]; then
+if [[ "$ARCH" == native && "$(uname -m)" == arm64 ]]; then
   PLATFORM=macOS-arm64
   VERIFY_ARCH=arm64
 else
@@ -20,7 +20,7 @@ fi
 OUTPUT="${S3_RELEASE_DIR:-$PWD/release-dist}"
 mkdir -p "$OUTPUT"
 APP_PATH="$OUTPUT/${APP_NAME}_${TAG}.app"
-if [[ "$ARCH" == x86_64 ]]; then APP_PATH="$OUTPUT/${APP_NAME}_${TAG}-macOS-intel.app"; fi
+if [[ "$VERIFY_ARCH" == x64 ]]; then APP_PATH="$OUTPUT/${APP_NAME}_${TAG}-macOS-intel.app"; fi
 ARCHIVE="$OUTPUT/${APP_NAME}_${TAG}-${PLATFORM}.zip"
 if [[ -e "$APP_PATH" || -e "$ARCHIVE" ]]; then
   echo "Refusing to replace an existing versioned release: $ARCHIVE" >&2

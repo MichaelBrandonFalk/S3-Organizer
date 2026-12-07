@@ -150,6 +150,14 @@ python setup.py py2app
 - Credentials are not embedded in the `.app` bundle; keychain items stay on each user machine.
 - This build is architecture-specific. Build on Apple Silicon for arm64, and build on Intel for x86_64.
 
+## Sweet Suite Version Metadata
+
+Packaging versions come from `packaging/release-versions.json` independently
+for the standard and Power editions. Packages expose their installed version
+and ship an adjacent `app-version.json`. The public download site's
+`sweet-suite-release.json` is generated from live, verified final artifacts.
+See [installed identities and release checks](../packaging/sweet_suite.md).
+
 ## Linux Mint
 
 Download the Linux `tar.gz` release for your edition and extract it. Open the
@@ -159,7 +167,7 @@ dependencies. AWS CLI is optional. Settings start blank; credentials are never
 included. Saved credentials use the encrypted Linux login keyring; session-only
 mode is available when the keyring is unavailable.
 
-Build on Linux with `bash build_linux_app.sh s3Organizer v2_40` or
-`bash build_linux_app.sh PowerS3Browser v1_32`. The GitHub `Build Linux Mint`
+Build on Linux with `bash build_linux_app.sh s3Organizer v2_41` or
+`bash build_linux_app.sh PowerS3Browser v1_33`. The GitHub `Build Linux Mint`
 workflow builds both editions on Ubuntu 22.04 and checks their packaged imports
 and GUI startup under Xvfb. See `packaging/linux/README.txt` for setup details.

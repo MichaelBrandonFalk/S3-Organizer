@@ -86,6 +86,9 @@ jobs:
             $tag = "${app}_${tagVersion}-windows"
             $archive = "dist/$tag.zip"
             Copy-Item "dist/$app-windows.zip" $archive
-            gh release create $tag $archive --target $env:GITHUB_SHA --title "$app $tagVersion Windows" --latest=false --notes 'Portable Windows x64 build with real PE ProductVersion/FileVersion and app-version.json beside the executable. No installer or uninstall registry entries are created. Packaged dependencies, GUI startup, executable architecture and version resources verified on Windows. No credentials are bundled.'
+            # Target the default branch: workflow tokens cannot create a release
+            # at an older workflow-changing commit after main advances.
+            $notes = "Portable Windows x64 build. Verified source: $env:GITHUB_SHA. Real PE ProductVersion/FileVersion and adjacent app-version.json. No installer or uninstall registry entries. Imports, GUI startup, architecture and version resources checked on Windows. No credentials bundled."
+            gh release create $tag $archive --target main --title "$app $tagVersion Windows" --latest=false --notes $notes
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
