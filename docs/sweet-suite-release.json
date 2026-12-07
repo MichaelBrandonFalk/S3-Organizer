@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "appId": "s3-organizer",
+  "name": "S3 Organizer",
+  "downloads": [
+    {
+      "version": "2.41.0",
+      "os": "macos",
+      "arch": "arm64",
+      "format": "zip",
+      "variant": "standard",
+      "url": "https://github.com/MichaelBrandonFalk/S3-Organizer/releases/download/s3Organizer_v2_41-macOS-arm64/s3Organizer_v2_41-macOS-arm64.zip",
+      "sha256": "eabdab1de75bb0d2138fb936bdd810834d141f5a262c7ca704c3cdece0322bd8"
+    },
+    {
+      "version": "2.41.0",
+      "os": "macos",
+      "arch": "x64",
+      "format": "zip",
+      "variant": "standard",
+      "url": "https://github.com/MichaelBrandonFalk/S3-Organizer/releases/download/s3Organizer_v2_41-macOS-intel/s3Organizer_v2_41-macOS-intel.zip",
+      "sha256": "bf0d88721a84a3e30fc50c6b61a1c2afb00616586e4e0ec36179d8457ae5c07f"
+    },
+    {
+      "version": "2.41.0",
+      "os": "windows",
+      "arch": "x64",
+      "format": "zip",
+      "variant": "standard",
+      "url": "https://github.com/MichaelBrandonFalk/S3-Organizer/releases/download/s3Organizer_v2_41-windows/s3Organizer_v2_41-windows.zip",
+      "sha256": "0f4084f55084a686f6c8d325a3704ba98da7d3c770492e45799c5fb89492d54d"
+    },
+    {
+      "version": "2.41.0",
+      "os": "linux",
+      "arch": "x64",
+      "format": "tar.gz",
+      "variant": "standard",
+      "url": "https://github.com/MichaelBrandonFalk/S3-Organizer/releases/download/s3Organizer_v2_41-linux-x86_64/s3Organizer_v2_41-linux-x86_64.tar.gz",
+      "sha256": "470518e621811349ae5b43d7f743ae5fe256433c31f261469ac5cb238b7bccad"
+    },
+    {
+      "version": "1.33.0",
+      "os": "macos",
+      "arch": "arm64",
+      "format": "zip",
+      "variant": "power",
+      "url": "https://github.com/MichaelBrandonFalk/S3-Organizer/releases/download/PowerS3Browser_v1_33-macOS-arm64/PowerS3Browser_v1_33-macOS-arm64.zip",
+      "sha256": "c4ffe7b7ef670ea6caa7d910b0fd0f2de7ce57d391150eb67e8a89cd5899729b"
+    },
+    {
+      "version": "1.33.0",
+      "os": "macos",
+      "arch": "x64",
+      "format": "zip",
+      "variant": "power",
+      "url": "https://github.com/MichaelBrandonFalk/S3-Organizer/releases/download/PowerS3Browser_v1_33-macOS-intel/PowerS3Browser_v1_33-macOS-intel.zip",
+      "sha256": "9b347cb7fb4af8fd81f32d4f130148d78793fcaae58d02c18471e7d73ce79657"
+    },
+    {
+      "version": "1.33.0",
+      "os": "windows",
+      "arch": "x64",
+      "format": "zip",
+      "variant": "power",
+      "url": "https://github.com/MichaelBrandonFalk/S3-Organizer/releases/download/PowerS3Browser_v1_33-windows/PowerS3Browser_v1_33-windows.zip",
+      "sha256": "a110b917a238ebfd0a6cbe619b83bb196d7cc12d9360191672a1732b01f0c405"
+    },
+    {
+      "version": "1.33.0",
+      "os": "linux",
+      "arch": "x64",
+      "format": "tar.gz",
+      "variant": "power",
+      "url": "https://github.com/MichaelBrandonFalk/S3-Organizer/releases/download/PowerS3Browser_v1_33-linux-x86_64/PowerS3Browser_v1_33-linux-x86_64.tar.gz",
+      "sha256": "4fc482fcda1f49db72cd3b66a759e306b9f1926a09876981d52247ecb1a7b835"
+    }
+  ]
+}
