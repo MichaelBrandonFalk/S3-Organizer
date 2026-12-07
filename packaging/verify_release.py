@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import io
 import json
+import os
 from pathlib import Path, PurePosixPath
 import plistlib
 import re
@@ -26,7 +27,12 @@ PLATFORMS = {
 
 
 def get(url):
-    request = urllib.request.Request(url, headers={"User-Agent": "S3-Organizer-release-verification"})
+    headers = {"User-Agent": "S3-Organizer-release-verification"}
+    # Authenticate only API discovery to avoid shared runner rate limits.
+    # Artifact GETs remain anonymous, proving that downloads are public.
+    if url.startswith(API) and os.getenv("GH_TOKEN"):
+        headers["Authorization"] = "Bearer " + os.environ["GH_TOKEN"]
+    request = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(request, timeout=180) as response:
         if response.status != 200 or not response.url.startswith("https://"):
             raise ValueError(f"Not a public HTTPS download: {url}")
