@@ -57,6 +57,9 @@ old published archives are preserved byte-for-byte.
    Neither workflow adds an updater, installer, or user credentials.
 4. Publish the verified Mac ZIPs to their usual release tags without replacing
    any previously published file. Update the public download page links.
+   If a Windows publish step fails after the build and native checks pass,
+   **Publish verified Windows artifacts** can publish the exact ZIPs from that
+   build's run ID. It rechecks their metadata and architecture without rebuilding.
 5. Dispatch **Verify Sweet Suite manifest**. It discovers the latest public
    edition/platform/format releases independently, downloads each final URL,
    verifies installed version/identity/variant and binary architecture, and

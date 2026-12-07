@@ -1,0 +1,38 @@
+name: Publish verified Windows artifacts
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Native Windows build run containing both verified ZIP artifacts
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pefile
+      - name: Reverify and publish the exact native build artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_RUN: ${{ inputs.run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$BUILD_RUN" =~ ^[0-9]+$ ]]
+          for app in s3Organizer PowerS3Browser; do
+            gh run download "$BUILD_RUN" --name "$app-windows-zip" --dir "artifacts/$app"
+            file="artifacts/$app/$app-windows.zip"
+            python packaging/verify_release.py verify "$app" windows x64 "$file"
+            version="$(python packaging/release_metadata.py "$app" version)"
+            tag="${app}_$(python packaging/release_metadata.py "$app" tag)-windows"
+            cp "$file" "artifacts/$tag.zip"
+            gh release create "$tag" "artifacts/$tag.zip" --target main --latest=false \
+              --title "$app $version Windows" \
+              --notes "Exact portable ZIP from native Windows build run $BUILD_RUN. PE ProductVersion/FileVersion $version, stable executable name and adjacent app-version.json reverified before publication. Native packaged dependency and GUI startup checks ran in the source build. No installer, uninstall registry entries, updater or credentials bundled."
+          done
